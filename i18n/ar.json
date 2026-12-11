@@ -1,0 +1,11 @@
+{
+  "--install --add-users --test-course` from a sites folder (dev, test, sandboxes, demos),": "--install --add-users --test-course` من مجلد مواقع (dev، test، sandboxes، demos)،",
+  ".ddev.site, or with `--runtime docker|podman|kubernetes|lando|docksal` on that runtime, at the address the build prints; `--moodle-version 4.5` builds the long-term support line before 5.3.": ".ddev.site، أو مع `--runtime docker|podman|kubernetes|lando|docksal` على بيئة التشغيل تلك، على العنوان الذي يطبعه البناء؛ و`--moodle-version 4.5` يبني خط الدعم طويل الأمد قبل 5.3.",
+  "` says what the site is; `--run \"": "` يبيّن ماهية الموقع؛ و`--run \"",
+  "` sets up webship-js with the Moodle step pack; `--run` runs the suite.": "` يُعدّ webship-js مع حزمة خطوات Moodle؛ و`--run` يشغّل مجموعة الاختبارات.",
+  "`bash cmd-moodle-project.sh": "`bash cmd-moodle-project.sh",
+  "`bash cmd-tools-moodle-cli.sh": "`bash cmd-tools-moodle-cli.sh",
+  "`bash cmd-tools-testing.sh": "`bash cmd-tools-testing.sh",
+  "on DDEV by default, at https://": "على DDEV افتراضيًا، على https://",
+  "Moodle": "Moodle"
+}
