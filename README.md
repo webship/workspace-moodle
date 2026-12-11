@@ -260,3 +260,9 @@ from its packed tarball, activate and install it with `--with-needs`; check that
 Build list of `dev` offers the builder, and each AI folder lists its items; build one real site with
 `--install --add-users --test-course`, run `cmd-tools-testing.sh <name>` and its first feature; then
 uninstall and check that nothing is left behind.
+
+## Languages
+
+The strings this plugin draws are in `i18n/en.json`, written from the sources by the core's extractor, and translated in `i18n/ar.json`, which the manifest's `translations` ships. On a dashboard drawn in Arabic the plugin's menus, pages and settings labels are in Arabic; an older dashboard shows the English text.
+
+After changing a text a person reads, run `WORKSPACE_APP=<core>/core/workspace-app npm run i18n` and add its translation to each catalog: `npm test` fails on a string that is not in the catalogs.
