@@ -1,5 +1,9 @@
 # @webship.co/workspace-moodle
 
+<!-- links:start -->
+**Links:** [npm](https://www.npmjs.com/package/@webship.co/workspace-moodle) · [GitHub](https://github.com/webship/workspace-moodle) · [Issues](https://github.com/webship/workspace-moodle/issues) · [Releases](https://github.com/webship/workspace-moodle/releases) · [Docs](https://webship.co/docs/webship-workspace/1.0.x/plugins/moodle) · [Webship Workspace](https://webship.co/docs/webship-workspace/1.0.x)
+<!-- links:end -->
+
 Moodle for the [Webship Workspace](https://github.com/webship/workspace) dashboard: a builder that
 makes a real Moodle learning site in a container from the release package, installed by its own
 command-line installer, with the test course of the step pack on request; a CLI tool that runs the
@@ -13,7 +17,7 @@ row menus the core draws (start, stop, launch, backup, clone, remove, tests) wor
 
 It is made from the reference platform plugin, `@webship.co/workspace-wordpress`.
 
-## Use it
+## Install
 
 ```bash
 cd ~/workspace
@@ -22,6 +26,8 @@ bash core/scripts/plugins.sh --activate moodle --with-needs                     
 bash core/scripts/plugins.sh --install moodle                                       # commands, functions, args, AI items
 bash core/scripts/plugins.sh --configure moodle                                     # nothing to configure: it has no settings file
 ```
+
+Or the same steps with the core's command line, from the workspace: `webship-workspace plugin require moodle --with-needs`, then `plugin activate`, `plugin install` (and `plugin configure`) with the same name.
 
 The same four steps are buttons on the dashboard's **Settings → Plugins** page. `--install` is
 idempotent. `--uninstall` removes what it placed; an AI item you edited stays.
@@ -92,6 +98,20 @@ only this:
 | Accounts | WP-CLI | `scripts/php/test-site.php`, run by the site's PHP for the time of the call |
 | Users menu of the row | Reads the project type | Reads the plugin's claim (the type is `php`): `.ddev/config.moodle.yaml` on DDEV, `platform: moodle` in the `x-webship` block on another runtime |
 
+## Users and roles
+
+The accounts the plugin makes on a site, the ones a scenario signs in as, each with a real role of Moodle (the build makes them with its own tools).
+
+| User | Role in Moodle | What they can do |
+| --- | --- | --- |
+| `administrator` | site administrator | Everything |
+| `manager` | manager (system) | Courses and users, not site settings |
+| `teacher` | editingteacher | Edits a course, grades students |
+| `student` | student | Takes a course |
+| `student2` | (not enrolled) | Self-enrols with a key |
+
+Roles as Moodle documents them: https://docs.moodle.org/en/Standard_roles
+
 ## The commands
 
 Run them from a sites folder. `--help` is safe on both.
@@ -119,7 +139,6 @@ fetches the release package of the line in the web container and unpacks it in `
 data folder `moodledata/` beside it, starts cron, and with `--install` runs the installer. A project of
 the same name is deleted first. A new site of the 5.x line asks every visitor to log in, and turns My
 courses off (the Dashboard carries the course overview): both are the release's own defaults.
-
 
 ### Runtimes
 
